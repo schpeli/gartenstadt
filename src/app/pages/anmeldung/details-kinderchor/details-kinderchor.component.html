@@ -1,9 +1,8 @@
 <h3>Kinderchor</h3>
-
 <div class="paragraph">
-
-  <a *ngIf="showLink()" target="gsmf-anmeldung" href="https://findmind.ch/c/N7dC-qyLg">Anmeldung</a>
-
+  @if (showLink()) {
+    <a target="gsmf-anmeldung" href="https://findmind.ch/c/N7dC-qyLg">Anmeldung</a>
+  }
   <ul>
     <li>Leitung: Christian Schmitt</li>
     <li>Probedaten:

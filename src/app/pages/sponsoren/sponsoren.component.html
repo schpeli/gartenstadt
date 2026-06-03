@@ -7,24 +7,29 @@
     <span>OK Musikfest Gartenstadt</span>
   </div>
 
-  <div *ngFor="let entity of sponsorMap() | keyvalue: keyDescOrder">
+  @for (entity of sponsorMap() | keyvalue: keyDescOrder; track entity.key) {
     <hr/>
     <div>Sponsoren vom Musikfest {{entity.key}} - herzlichen Dank!</div>
     <ul>
-      <li *ngFor="let sponsor of entity.value.sponsorenOhneLogo">
-        <span>{{sponsor.name}}</span>
-        <span *ngIf="sponsor.page_url"> (<a href="{{sponsor.page_url}}" target="gsmf-ext">Webseite</a>)</span>
-      </li>
+      @for (sponsor of entity.value.sponsorenOhneLogo; track sponsor.name) {
+        <li>
+          <span>{{sponsor.name}}</span>
+          @if (sponsor.page_url) {
+            <span> (<a href="{{sponsor.page_url}}" target="gsmf-ext">Webseite</a>)</span>
+          }
+        </li>
+      }
     </ul>
     <div class="sponsor-logos">
-      <div *ngFor="let sponsor of entity.value.sponsorenMitLogo"
-           class="sponsor-logo">
-        <a [href]="sponsor.page_url" target="gsmf-ext">
-          <img alt="Sponsor {{sponsor.name}}"
-               [style]="sponsor.img_style"
-               [src]="'assets/sponsoren/' + sponsor.logo_url">
-        </a>
-      </div>
+      @for (sponsor of entity.value.sponsorenMitLogo; track sponsor.name) {
+        <div class="sponsor-logo">
+          <a [href]="sponsor.page_url" target="gsmf-ext">
+            <img alt="Sponsor {{sponsor.name}}"
+                 [style]="sponsor.img_style"
+                 [src]="'assets/sponsoren/' + sponsor.logo_url">
+          </a>
+        </div>
+      }
     </div>
-  </div>
+  }
 </div>

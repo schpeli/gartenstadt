@@ -1,12 +1,11 @@
 <h3>Gartenstadtchor</h3>
-
 <div class="paragraph">
-
-  <a *ngIf="showLink()" target="gsmf-anmeldung" href="https://findmind.ch/c/r1Gx-oDAy">Anmeldung</a>
-
+  @if (showLink()) {
+    <a target="gsmf-anmeldung" href="https://findmind.ch/c/r1Gx-oDAy">Anmeldung</a>
+  }
   <ul>
     <li>Teilnahme: für Erwachsene</li>
-    <li>Leitung: Hansueli Ryser </li>
+    <li>Leitung: Hansueli Ryser</li>
     <li>Thema: Mehrstimmige Volkslieder</li>
     <li>Probedaten: (jeweils 19:30 - 21:30 Uhr)
       <ul>

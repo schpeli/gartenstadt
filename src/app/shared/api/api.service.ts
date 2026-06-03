@@ -1,15 +1,14 @@
-import {Injectable} from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import {from, map, Observable} from "rxjs";
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map, Observable } from 'rxjs';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ApiService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
-
-  public getData<T>(url: string, type: string ): Observable<T> {
-    return from(this.http.get(url)).pipe(
-      map( (data: any) => data[type] as T)
+  getData<T>(url: string, type: string): Observable<T> {
+    return this.http.get(url).pipe(
+      map((data: any) => data[type] as T)
     );
   }
 }

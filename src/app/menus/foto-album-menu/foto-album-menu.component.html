@@ -1,3 +1,4 @@
-<a *ngFor="let album of albums | async; let index=index"
-   routerLink="/fotos/{{album.description}}"
-   routerLinkActive="link-active">{{album.description}}</a>
+@for (album of albums | async; track album.description; let index = $index) {
+  <a routerLink="/fotos/{{album.description}}"
+     routerLinkActive="link-active">{{album.description}}</a>
+}
